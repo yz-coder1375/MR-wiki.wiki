@@ -51,4 +51,4 @@ Following that, we position the arm so that the AprilTag is entirely visible to 
 ros2 service call /px100/torque_enable interbotix_xs_msgs/srv/TorqueEnable "{cmd_type: 'group', name: 'all', enable: true}"
 ```
 
-Now in the Armtag tuner GUI you can see a field named **num samples**. This can vary from 1 to 10, with 10 indicating the highest level of accuracy. When you press the snap pose button the camera take 
+Now in the Armtag tuner GUI you can see a field named **num samples**. This can vary from 1 to 10, with 10 indicating the highest level of accuracy. When you press the `snap pose button`, the system will capture the specified quantity of images as defined in the **num samples** setting. The AprilTag algorithm will then run on each of the images, probably producing slightly different poses for the AprilTag's location relative to the camera. Finally, the program behind the GUI will average all those poses to hopefully obtain the most accurate position.
