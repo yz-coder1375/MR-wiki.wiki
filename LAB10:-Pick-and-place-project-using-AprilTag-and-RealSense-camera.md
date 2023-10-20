@@ -29,15 +29,24 @@ Follow the video below to install the AprilTag (make sure that the orientation o
 
 To get that transform, run the following launch command in a terminal:
 
-```ros2 launch interbotix_xsarm_perception xsarm_perception.launch.py robot_model:=px100 use_pointcloud_tuner_gui:=true use_armtag_tuner_gui:=true```
+```
+ros2 launch interbotix_xsarm_perception xsarm_perception.launch.py robot_model:=px100 use_armtag_tuner_gui:=true use_pointcloud_tuner_gui:=true 
+```
 
+As you can see here there are two parameters that we have configured as true. The first one is `use_armtag_tuner_gui:=true` that will open up a Graphical User Interface (GUI) that will allow you to figure out where the position of arm is with respect to the camera. This GUI will look like the picture below.
 
+<p align="center" width="100%">
+    <img width="33%" alt="Armtag tuner GUI" src="https://docs.trossenrobotics.com/interbotix_xsarms_docs/_images/armtag_tuner_gui1.png"> 
+</p>
 
+In this step, we must position the arm and the AprilTag in a manner that makes it straightforward for the camera to detect and compute the transformation. So first we need to send a request to disable torque (motors) for all joints in a group using the code bellow in another terminal:
 
+```
+ros2 service call /px100/torque_enable interbotix_xs_msgs/srv/TorqueEnable "{cmd_type: 'group', name: 'all', enable: false}"
+```
 
+Following that, we position the arm so that the AprilTag is entirely visible to the camera, and then execute the code below to maintain that position by applying the torques to all the motors.
 
-
-
-
-
-
+```
+ros2 service call /px100/torque_enable interbotix_xs_msgs/srv/TorqueEnable "{cmd_type: 'group', name: 'all', enable: true}"
+```
