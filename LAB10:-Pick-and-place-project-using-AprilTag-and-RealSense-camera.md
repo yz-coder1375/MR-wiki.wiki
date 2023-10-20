@@ -11,4 +11,14 @@
 
 ![](https://docs.trossenrobotics.com/interbotix_xsarms_docs/_images/pick_place_demo_setup1.png)
 
+For the robot to detect the position of each object and go for picking them first it is needed for us to know the position of the arm reletive to the camera.
+
+Before the arm picks up any object, two things must be done. First, the camera must know where the arm is relative to itself. One way of doing this is by manually measuring the offset from the camera’s color optical frame to the robot’s base_link frame and publishing it as a static transform. However, this is time consuming and prone to error. Instead, the [apriltag_ros](https://github.com/Interbotix/apriltag_ros/tree/ros2-port) ROS 2 package is used to find the transform of the AprilTag visual fiducial marker on the arm’s end-effector relative to the camera’s color optical frame. Following this, the transform from the camera’s color optical frame to the arm’s base_link frame is calculated and published as a static transform.
+
+
+
+
+
+
+
 
