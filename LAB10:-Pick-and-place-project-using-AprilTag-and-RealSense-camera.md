@@ -8,6 +8,15 @@ The camera that we will use is the Intel D415 RealSense Depth Camera which featu
 
 AprilTag is a visual fiducial system, useful for a wide variety of tasks including augmented reality, robotics, and camera calibration. Targets can be created from an ordinary printer. AprilTags are conceptually similar to QR Codes, in that they are a type of two-dimensional bar code. However, they are designed to encode far smaller data payloads (between 4 and 12 bits), allowing them to be detected more robustly and from longer ranges. By using them we will be able to computes the precise 3D position, orientation, and identity of the tags relative to the camera. This pose estimation can be done by knowing the constant relative position between some landmarks in the tag. However estimating a 3d position from a 2d image is inherently ambiguous but here we can have a precise estimation by the help of our depth camera. Additional information about the tag system and its creators [can be found on their website](https://april.eecs.umich.edu/software/apriltag).
 
+Follow the video below to install the AprilTag (make sure that the orientation of the tag is like the video):
+
+<!-- blank line -->
+<figure class="video_container">
+  <video controls="true" allowfullscreen="true" poster="path/to/poster_image.png">
+    <source src="[path/to/video.mp4](https://user-images.githubusercontent.com/118206851/262509251-54ee78ce-64d5-41ec-b33c-3ad464f5ea22.mp4)" type="video/mp4">
+  </video>
+</figure>
+<!-- blank line -->
 ## Performing a Pick & Place Task Using the AprilTag and RealSense Depth Camera
 **Step 0:** First, we need to make the physical setup ready. To begin, construct your stand and fasten the RealSense camera onto the 1/4 inch screw located at the top. Subsequently, position the stand in your designated workspace and manipulate the goose-neck or ball/socket joint to orient the camera towards your tabletop.  Then, arrange your target objects in a way that they are clearly visible in the camera's view.
 
