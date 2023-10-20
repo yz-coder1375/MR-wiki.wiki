@@ -3,7 +3,7 @@
 * Do a pick and place task using the perception data and px100 arm
 
 ## Depth Camera and ApriTag
-The camera that we will use is the Intel D415 RealSense Depth Camera which features 1920x1080 resolution at 30fps with a 65° × 40° field of view and an ideal range of 0.5m to 3m.
+The camera that we will use is the Intel D415 RealSense Depth Camera which features 1920x1080 resolution at 30fps with a 65° × 40° field of view and an ideal range of 0.5m to 3m. For more information you can see [https://github.com/madibabaiasl/modern-robotics-I-course/wiki/Lesson-1:-Introduction#robot-sensors](Robot Sensors) or the [https://www.intelrealsense.com/depth-camera-d415/](Intel® RealSense™ )
 
 ## Performing a Simple Pick & Place Task Using the Robot Arm
 **Step 0:** First, we need to make the physical setup ready. To begin, construct your stand and fasten the RealSense camera onto the 1/4 inch screw located at the top. Subsequently, position the stand in your designated workspace and manipulate the goose-neck or ball/socket joint to orient the camera towards your tabletop.  Then, arrange your target objects in a way that they are clearly visible in the camera's view.
