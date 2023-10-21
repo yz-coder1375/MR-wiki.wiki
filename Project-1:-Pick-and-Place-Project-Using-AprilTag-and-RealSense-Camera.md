@@ -10,7 +10,15 @@ The camera that we will use is the Intel D415 RealSense Depth Camera which featu
 
 ### AprilTag
 
-AprilTag is a visual fiducial system, useful for a wide variety of tasks including augmented reality, robotics, and camera calibration. Targets can be created from an ordinary printer. AprilTags are conceptually similar to QR Codes, in that they are a type of two-dimensional bar code. However, they are designed to encode far smaller data payloads (between 4 and 12 bits), allowing them to be detected more robustly and from longer ranges. By using them we will be able to computes the precise 3D position, orientation, and identity of the tags relative to the camera. This pose estimation can be done by knowing the constant relative position between some landmarks in the tag. However estimating a 3d position from a 2d image is inherently ambiguous but here we can have a precise estimation by the help of our depth camera. Additional information about the tag system and its creators [can be found on their website](https://april.eecs.umich.edu/software/apriltag).
+AprilTag is a visual fiducial system, useful for a wide variety of tasks including augmented reality, robotics, and camera calibration. Targets can be created from an ordinary printer. AprilTags are conceptually similar to QR Codes, in that they are a type of two-dimensional bar code. However, they are designed to encode far smaller data payloads (between 4 and 12 bits), allowing them to be detected more robustly and from longer ranges. By using them we will be able to computes the precise 3D position, orientation, and identity of the tags relative to the camera. This pose estimation can be done by knowing the constant relative position between some landmarks in the tag (corners and sometimes the center of the marker). 
+
+To be more specific the algorithm uses a PnP solver, or Perspective-n-Point solver, which is an algorithm used in computer vision and robotics to estimate the pose (position and orientation) of a camera or sensor relative to a set of 3D points. The PnP solver takes 3D World Points' positions, 2D Image Points' positions and the camera Intrinsic matrix (K) which contains information about the camera's internal parameters, such as focal length, principal point, and lens distortion as inputs and solve a mathematical optimization problem that minimizes the reprojection error, which measures the difference between the known 3D world points and their projected 2D image points in the camera frame.Various algorithms, such as the Perspective-n-Point algorithm (P3P), Levenberg-Marquardt, and RANSAC, can be used to solve this problem, depending on the specific application and requirements. The output of the PnP solver is the transformation that describes the camera's position and orientation in relation to the world points. You can find more information about the method [Here.](https://docs.opencv.org/4.x/d5/d1f/calib3d_solvePnP.html)
+
+<p align="center" width="100%">
+    <img width="30%" alt="AprilTag" src="https://github.com/AprilRobotics/apriltag/raw/master/tag_size_48h12.png"> 
+</p>
+
+However estimating a 3d position from a 2d image is inherently ambiguous but here we can have a precise estimation by the help of our depth camera. Additional information about the tag system and its creators [can be found on their website](https://april.eecs.umich.edu/software/apriltag).
 
 Follow the video below to install the AprilTag (make sure that the orientation of the tag is like the video):
 
@@ -36,7 +44,7 @@ ros2 launch interbotix_xsarm_perception xsarm_perception.launch.py robot_model:=
 As you can see here there are two parameters that we have configured as true. The first one is `use_armtag_tuner_gui:=true` that will open up a Graphical User Interface (GUI) that will allow you to figure out where the position of arm is with respect to the camera. This GUI will look like the picture below.
 
 <p align="center" width="100%">
-    <img width="33%" alt="Armtag tuner GUI" src="https://docs.trossenrobotics.com/interbotix_xsarms_docs/_images/armtag_tuner_gui1.png"> 
+    <img width="40%" alt="Armtag tuner GUI" src="https://docs.trossenrobotics.com/interbotix_xsarms_docs/_images/armtag_tuner_gui1.png"> 
 </p>
 
 In this step, we must position the arm and the AprilTag in a manner that makes it straightforward for the camera to detect and compute the transformation. So first we need to send a request to disable torque (motors) for all joints in a group using the code bellow in another terminal:
@@ -66,10 +74,87 @@ At this point, you should see a pointcloud version of your tabletop with the obj
  Then, using the PointCloud Tuner GUI, we want to apply some filters on the image in a way that all the objects be clear in our image. This GUI obtains the raw point cloud from our depth camera and applies several filters to it in a manner that makes only the objects (clusters) visible.
 
 <p align="center" width="100%">
-    <img width="33%" alt="point cloud tuner GUI" src="https://github.com/Interbotix/interbotix_ros_toolboxes/raw/rolling/interbotix_perception_toolbox/interbotix_perception_modules/images/pointcloud_tuner_gui.png"> 
+    <img width="50%" alt="point cloud tuner GUI" src="https://github.com/Interbotix/interbotix_ros_toolboxes/raw/rolling/interbotix_perception_toolbox/interbotix_perception_modules/images/pointcloud_tuner_gui.png"> 
 </p>
 
 This GUI contains several sections for filtering the point cloud. The decription for each of these sections is provided in the GUI windows and you can also see [this guide](https://github.com/Interbotix/interbotix_ros_toolboxes/tree/rolling/interbotix_perception_toolbox/interbotix_perception_modules#gui-options) for how to go about doing this. Don't forget to save your configurations after tuning them; these settings will also be saved in a YAML file named 'filter_params.yaml' in the perception directory.
 
 
 
+**Step 3:** Now that we have the transformations and the clusters point cloud we can go for picking them.
+
+```python
+
+# Copyright 2022 Trossen Robotics
+
+from interbotix_perception_modules.armtag import InterbotixArmTagInterface
+from interbotix_perception_modules.pointcloud import InterbotixPointCloudInterface
+from interbotix_xs_modules.xs_robot.arm import InterbotixManipulatorXS
+
+"""
+This script uses a color/depth camera to get the arm to find objects and pick them up. For this
+demo, the arm is placed to the left of the camera facing outward. When the end-effector is located
+at x=0, y=-0.3, z=0.2 w.r.t. the 'px100/base_link' frame, the AR tag should be clearly visible to
+the camera. A small basket should also be placed in front of the arm.
+
+"""
+
+ROBOT_MODEL = 'px100'
+ROBOT_NAME = ROBOT_MODEL
+REF_FRAME = 'camera_color_optical_frame'
+ARM_TAG_FRAME = f'{ROBOT_NAME}/ar_tag_link'
+ARM_BASE_FRAME = f'{ROBOT_NAME}/base_link'
+
+
+def main():
+    # Initialize the arm module along with the pointcloud and armtag modules
+    bot = InterbotixManipulatorXS(
+        robot_model=ROBOT_MODEL,
+        robot_name=ROBOT_NAME,
+    )
+    pcl = InterbotixPointCloudInterface(node_inf=bot.core)
+    armtag = InterbotixArmTagInterface(
+        ref_frame=REF_FRAME,
+        arm_tag_frame=ARM_TAG_FRAME,
+        arm_base_frame=ARM_BASE_FRAME,
+        node_inf=bot.core
+    )
+
+    # set initial arm and gripper pose
+    bot.arm.go_to_sleep_pose()
+    bot.gripper.release()
+
+    # get the ArmTag pose
+    armtag.find_ref_to_arm_base_transform()
+    bot.arm.set_ee_pose_components(x=0.3, z=0.2)
+
+    # get the cluster positions
+    # sort them from max to min 'x' position w.r.t. the ARM_BASE_FRAME
+    success, clusters = pcl.get_cluster_positions(
+        ref_frame=ARM_BASE_FRAME,
+        sort_axis='x',
+        reverse=True
+    )
+
+    if success:
+        # pick up all the objects and drop them in a virtual basket in front of the robot
+        for cluster in clusters:
+            x, y, z = cluster['position']
+            print(x, y, z)
+            bot.arm.set_ee_pose_components(x=x, y=y, z=z+0.05, pitch=0.5)
+            bot.arm.set_ee_pose_components(x=x, y=y, z=z, pitch=0.5)
+            bot.gripper.grasp()
+            bot.arm.set_ee_pose_components(x=x, y=y, z=z+0.05, pitch=0.5)
+            bot.arm.set_ee_pose_components(x=0.3, z=0.2)
+            bot.gripper.release()
+    else:
+        print('Could not get cluster positions.')
+
+    bot.arm.set_ee_pose_components(x=0.3, z=0.2)
+    bot.arm.go_to_sleep_pose()
+    bot.shutdown()
+
+
+if __name__ == '__main__':
+    main()
+```
