@@ -77,7 +77,9 @@ At this point, you should see a pointcloud version of your tabletop with the obj
     <img width="50%" alt="point cloud tuner GUI" src="https://github.com/Interbotix/interbotix_ros_toolboxes/raw/rolling/interbotix_perception_toolbox/interbotix_perception_modules/images/pointcloud_tuner_gui.png"> 
 </p>
 
-This GUI contains several sections for filtering the point cloud. The decription for each of these sections is provided in the GUI windows and you can also see [this guide](https://github.com/Interbotix/interbotix_ros_toolboxes/tree/rolling/interbotix_perception_toolbox/interbotix_perception_modules#gui-options) for how to go about doing this. Don't forget to save your configurations after tuning them; these settings will also be saved in a YAML file named 'filter_params.yaml' in the perception directory.
+This GUI contains several sections for filtering the point cloud. The description for each of these sections is provided in the GUI windows and you can also see [this guide](https://github.com/Interbotix/interbotix_ros_toolboxes/tree/rolling/interbotix_perception_toolbox/interbotix_perception_modules#gui-options) for how to go about doing this. In general, this GUI will employs a mathematical model to identify the plane on which the objects are positioned. Then applies a Radius Outlier Removal filter to omit 'noisy' points in the point cloud. Ultimately, our task involves recognizing objects by grouping data points into clusters. To achieve this, we utilize a Cluster Filtering process on the point cloud, where a designated threshold determines that any points located within a specified distance of one another are considered part of the same cluster. This method allows us to distinguish individual objects as distinct clusters.
+
+**NOTE:** Don't forget to save your configurations after tuning them; these settings will also be saved in a YAML file named 'filter_params.yaml' in the perception directory.
 
 
 
