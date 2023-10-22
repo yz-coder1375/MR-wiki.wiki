@@ -63,10 +63,7 @@ Now in the Armtag tuner GUI you can see a field named **num samples**. This can 
 
 **NOTE:** This pose will be saved to a YAML file in the perception directory named 'static_transform.yaml' after ROS is shutdown. And if you do not change the setup configuration of the camera and the robot, you can always use this static transformation. 
 
-**Step 2:** At this point, you should see a pointcloud version of your tabletop with the objects on it. If your arm is in the way, just torque it off and move it to its Sleep pose (make sure to hold the arm before torquing it off). Then, using the PointCloud Tuner GUI, tune the pointcloud parameters for your specific use case.
-
-
-At this point, you should see a pointcloud version of your tabletop with the objects on it. If your arm is in the way, just torque it off and move it to its Sleep pose (make sure to hold the arm before torquing it off). In this step, RViz should display the configuration as depicted in the image below:
+**Step 2:** At this point, you should see a pointcloud version of your tabletop with the objects on it. If your arm is in the way, just torque it off and move it to its Sleep pose (make sure to hold the arm before torquing it off). In this step, RViz should display the configuration as depicted in the image below:
 
 ![RViz after computing the transformation](https://docs.trossenrobotics.com/interbotix_xsarms_docs/_images/object_cluster_tf1.png)
 
@@ -83,7 +80,25 @@ This GUI contains several sections for filtering the point cloud. The descriptio
 
 
 
-**Step 3:** Now that we have the transformations and the clusters point cloud we can go for picking them.
+**Step 3:** With the transformations and the point cloud clusters in our hand, we are ready to proceed with the pick and place process. The Python code presented here serves as a demo for identifying the objects (clusters), picking them, and relocating them to predetermined positions, such as a designated basket. Below, you'll find some clarifications for the code that is provided:
+
+* This Python code uses a small API that builds upon the apriltag module; it calculates a static transform (usually from the camera's frame to an arm's base_link frame) using the help of an AprilTag located on the arm (at a location specified in the URDF). Included as `from interbotix_perception_modules.armtag import InterbotixArmTagInterface` in the Python script.
+
+* We also use another small API that can be used to tune various filter parameters used in the Perception Pipeline. included as `from interbotix_perception_modules.pointcloud import InterbotixPointCloudInterface` in the Python script. You can find more information about the interbotix perception modules [Here](https://github.com/Interbotix/interbotix_ros_toolboxes/tree/rolling/interbotix_perception_toolbox/interbotix_perception_modules#gui-options).
+
+* This Python code also uses the InterbotixManipulatorXS class from the [interbotix_xs_modules.xs_robot.arm](https://github.com/Interbotix/interbotix_ros_toolboxes/blob/rolling/interbotix_xs_toolbox/interbotix_xs_modules/interbotix_xs_modules/xs_robot/arm.py) module to control our robot arm just like what we have done in the previous sessions.
+
+The provided python code detect the objects and manipulate them as follow:
+1. First, the instances of the robot, the point cloud interface, and the arm tag interface will be instantiated with the predefined parameters (ROBOT_MODEL, REF_FRAME, ARM_TAG_FRAME, ARM_BASE_FRAME). The point cloud interface module enables us to obtain the positions of various clusters detected by the camera, while the arm tag interface module provides information on the arm's position in relation to the camera.
+
+> NOTE: If you have already used the arm tag tuner GUI to compute the transformation you can comment the `armtag.find_ref_to_arm_base_transform()` line code which will do the same job in the python code.
+
+2. Then we can get the clusters information by calling `pcl.get_cluster_positions()` function. This function returns a list of dictionaries and each dictionary contains the information about a single cluster (name, position, size, average RGB value). The function also returns a Boolean value as TRUE if it can detect at least one cluster in the image. 
+Additionally, we can sort the clusters by their positions by specifying the desired axis as an input parameter,such as `sort_axis='x'`.
+
+3. Finally, we simply have to iterate through the cluster positions and command the robot to approach, pick up, and relocate them to a predetermined destination.
+
+
 
 ```python
 
@@ -127,7 +142,7 @@ def main():
     bot.gripper.release()
 
     # get the ArmTag pose
-    armtag.find_ref_to_arm_base_transform()
+    armtag.find_ref_to_arm_base_transform() # Comment this line if you have already used the arm tag tuner GUI to compute the transformations
     bot.arm.set_ee_pose_components(x=0.3, z=0.2)
 
     # get the cluster positions
