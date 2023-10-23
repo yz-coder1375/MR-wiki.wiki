@@ -175,3 +175,6 @@ def main():
 if __name__ == '__main__':
     main()
 ```
+
+
+![ffss](https://github.com/kamiab-yz/pick-and-place-with-px100-arm/blob/main/download.jpeg?raw=true)
