@@ -176,7 +176,3 @@ if __name__ == '__main__':
     main()
 ```
 
-
-![ffss](https://drive.google.com/file/d/1DWYwg4sSdZAsjX1svkZdHt5xCT1TYdwj/view?usp=sharing)
-
-![](https://drive.google.com/file/d/1DWYwg4sSdZAsjX1svkZdHt5xCT1TYdwj/view?usp=sharing)
