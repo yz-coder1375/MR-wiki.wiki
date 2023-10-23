@@ -11,6 +11,10 @@ computer vision is being used today in a wide variety of real-world applications
 ### IMAGES 1-3
 
 ## Sensors and Image Formation
+### Digital Images
+A digital image is a visual representation of an object, scene, or subject that has been captured, created, or processed in a digital format. For representing an image in computer systems, digital images stored as an array of numbers (discrete elements called pixels). These numbers stands as intensity (gray level, or each color band), range, X-ray absorbtion coefficient, and so on.
+
+### IMAGES 4-5
 
 
  
