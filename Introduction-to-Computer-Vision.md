@@ -16,5 +16,16 @@ A digital image is a visual representation of an object, scene, or subject that 
 
 ### IMAGES 4-5
 
+## Intensity Image Sensors
+In any imaging system, three main elements are needed for the job to be done correctly:
+1. Aperture: An opening (or "pupil") to limit the amount of light, and angle of incoming light.
+2. Optical System: Lenses that have the function of concentrating light from a specific point in a scene onto a single point in an image.
+3. Imaging photosensitive surface: Film or sensors, usually a plane that captures the recieved light.
 
- 
+### IMAGE 6
+
+## Digital Camera
+A digital camera is an electronic device that captures and stores photographs and videos in a digital format. Unlike traditional film cameras, digital cameras use image sensors to convert light into digital data, which can be saved, displayed, and edited on various devices. 
+
+
+
