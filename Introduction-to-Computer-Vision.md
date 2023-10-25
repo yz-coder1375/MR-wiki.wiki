@@ -32,7 +32,7 @@ In any imaging system, three main elements are needed for the job to be done cor
 
 <figure>
 <p align="center">
-<img width="700" alt="" src="https://github.com/kamiab-yz/computervision-assets/blob/main/6.png?raw=true">
+<img width="800" alt="" src="https://github.com/kamiab-yz/computervision-assets/blob/main/6.png?raw=true">
 <figcaption> <p align="center"> Basic elements of an imaging device </figcaption> </p>
 </p>
 </figure>
@@ -61,20 +61,35 @@ The pinhole camera model, also known as the camera obscura, is a simple and fund
 ## Perspective Projection Equation
 In this section according to the pinhole camera model we want to derive a simple equations describe projection of a scene point onto the image plane. To simplify the process and prevent an inverted image, we begin by considering the image plane as if it were positioned in front of the pinhole, with a distance equivalent to the focal length. Also We define the origin of the camera’s coordinate system at the pinhole (note – this is a 3D XYZ coordinate frame). According to the image bellow we can compute the 2D position of a 3D point in the camera coordinate system in our image plane:
 
-## IMAGE 9
+<figure>
+<p align="center">
+<img width="900" alt="" src="https://github.com/kamiab-yz/computervision-assets/blob/main/9.png?raw=true">
+<figcaption> <p align="center"> Perspective Projection</figcaption> </p>
+</p>
+</figure>
+
 By Similar Triangle for the 2D position of the point in the camera coordinate we will have:
 $$x= f.\frac{X}{Z}\qquad y = f.\frac{Y}{Z}$$
 
 Also here we can compute the camera field of view which is in fact a parameter related to the image plane size. The field of view (FOV) in a camera refers to the extent of the observable world that can be seen through the camera lens or sensor and it is typically measured in degrees.
 
-As it is showned in the picture we can compute the filed of view (FOV) of the camera simply as follows:
-## IMAGE 10
+As shown in the picture, we can calculate the field of view (FOV) of the camera using the following simple method:
+
+<figure>
+<p align="center">
+<img width="800" alt="" src="https://github.com/kamiab-yz/computervision-assets/blob/main/10.png?raw=true">
+<figcaption> <p align="center"> Camera Field of View </figcaption> </p>
+</p>
+</figure>
+
 $$\textrm{field of view} (\theta)  \rightarrow  \tan (\theta/2) = \frac{w/2}{f}  $$
 
 ### Camera vs Image Plane Coordinate
-## IMAGE 11
+
+<img align="right" width="500" src="https://github.com/kamiab-yz/computervision-assets/blob/main/11.png?raw=true">
+
 **Camera Coordinate System {C}:**
-* A 3D coordinate system (X,Y,Z) – units say, inmeters
+* A 3D coordinate system (X,Y,Z) – units say, in meters
 * Origin at the center of projection
 * Z axis points outward along optical axis
 * X points right, Y points down
@@ -84,10 +99,20 @@ $$\textrm{field of view} (\theta)  \rightarrow  \tan (\theta/2) = \frac{w/2}{f} 
 * Origin at the intersection of the optical axis with the image plane
 * In real systems, this is where the CCD or CMOS plane is
 
+
+<br clear="right"/>
+
+
 ## Image Buffer vs Image Plane
 An image buffer, is infact a memory area or data structure used in computer graphics and imaging to temporarily store and manipulate image data during the rendering or post-processing process. Overall, the image buffer facilitates the conversion from the image plane (measured in millimeters) to pixel coordinates. To have a comparison on Image Plane and Image Buffer:
 
-### IMAGE 12-13
+<figure>
+<p align="center">
+<img width="800" alt="" src="https://github.com/kamiab-yz/computervision-assets/blob/main/12-13.jpg?raw=true">
+<figcaption> <p align="center"> Image plane and Image Buffer </figcaption> </p>
+</p>
+</figure>
+
 
 **Image Plane {π}:**
 * The real image is formed on the CCD plane
@@ -103,7 +128,11 @@ An image buffer, is infact a memory area or data structure used in computer grap
 ### Conversion Between Image Plane and Pixel Image Coordinates
 Suppose the pixel image has its central point (principal point) positioned at pixel coordinates (cx, cy), with pixel spacing (size of pixels) measuring (sx, sy) in millimeters.
 
-### IMAGE 14
+<figure>
+<p align="center">
+<img width="400" alt="" src="https://github.com/kamiab-yz/computervision-assets/blob/main/14.png?raw=true">
+</p>
+</figure>
 
 Then for the conversion between the two coordinates we will have:
 
@@ -111,10 +140,6 @@ $$x = (x_{im} – c_{x}) s_{x} \qquad x_{im} = x/s_{x} + c_{x} $$
 
 $$  y = (y_{im} – c_{y}) s_{y} \qquad  y_{im} = y/s_{y} + c_{y} $$
 
-Combining this equation with what we have learned from [Camera coordinate system conversion](https://github.com/yz-coder1375/MR-wiki/wiki/Introduction-to-Computer-Vision/_edit#perspective-projection-equation) we can write a direct transformation from camera coordinate system to the image buffer as bellow:
+Combining this equation with what we have learned from [Camera coordinate system conversion](https://github.com/madibabaiasl/modern-robotics-I-course-private/wiki/Introduction-to-Computer-Vision/_edit#perspective-projection-equation) we can write a direct transformation from camera coordinate system to the image buffer as bellow:
 
-$$\left\{ \begin{array}{cc}
-    x = (x_{im} – c_{x}) s_{x} \qquad y = (y_{im} – c_{y}) s_{y} \\
-   x_{im} = x/s_{x} + c_{x} \qquad  y_{im} = y/s_{y} + c_{y} \\
-    x= f.\frac{X}{Z}\qquad y = f.\frac{Y}{Z}
-\end{array}\right \rightarrow  x_{im} = (f / s_{x}) X/Z + c_{x} \qquad y_{im} = (f / s_{y}) Y/Z + c_{y}$$
+$$ x_{im} = (f / s_{x}) X/Z + c_{x} \qquad y_{im} = (f / s_{y}) Y/Z + c_{y}$$
