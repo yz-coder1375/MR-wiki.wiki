@@ -9,42 +9,108 @@ computer vision is being used today in a wide variety of real-world applications
 * Automotive safety
 
 <p align="center" width="50%">
-    <img width="33%" alt="" src="https://github.com/kamiab-yz/computervision-assets/blob/main/1.png?raw=true"> 
-    <img width="33%" height="303" alt="" src="https://github.com/kamiab-yz/computervision-assets/blob/main/2.jpeg?raw=true">
-    <img width="33%" alt="" src="https://github.com/kamiab-yz/computervision-assets/blob/main/3.png?raw=true">
+    <img width="40%" alt="" src="https://github.com/kamiab-yz/computervision-assets/blob/main/1.png?raw=true"> 
+    <img width="40%" alt="" src="https://github.com/kamiab-yz/computervision-assets/blob/main/3.png?raw=true">
 </p>
 
 ## Sensors and Image Formation
 ### Digital Images
-A digital image is a visual representation of an object, scene, or subject that has been captured, created, or processed in a digital format. For representing an image in computer systems, digital images stored as an array of numbers (discrete elements called pixels). These numbers stands as intensity (gray level, or each color band), range, X-ray absorbtion coefficient, and so on.
-<p align="center" width="50%">
-    <img width="33%" height="327" alt="" src="https://github.com/kamiab-yz/computervision-assets/blob/main/4.png?raw=true"> 
-    <img width="33%"  alt="" src="https://github.com/kamiab-yz/computervision-assets/blob/main/5.png?raw=true">
+A digital image is a visual representation of an object, scene, or subject that has been captured, created, or processed in a digital format. For representing an image in computer systems, digital images stored as an array of numbers (discrete elements called pixels). These numbers stands as intensity (gray level, or each color band), range, X-ray absorption coefficient, and so on.
+
+<figure>
+<p align="center">
+<img width="700" alt="" src="https://github.com/kamiab-yz/computervision-assets/blob/main/4-5.jpg?raw=true](https://github.com/kamiab-yz/computervision-assets/blob/main/4-5.jpg?raw=true">
+<figcaption> <p align="center"> Array of numbers for representing the image </figcaption> </p>
 </p>
+</figure>
 
 ## Intensity Image Sensors
 In any imaging system, three main elements are needed for the job to be done correctly:
 1. Aperture: An opening (or "pupil") to limit the amount of light, and angle of incoming light.
 2. Optical System: Lenses that have the function of concentrating light from a specific point in a scene onto a single point in an image.
-3. Imaging photosensitive surface: Film or sensors, usually a plane that captures the recieved light.
-<p align="center" width="50%">
-    <img width="70%"  alt="" src="https://github.com/kamiab-yz/computervision-assets/blob/main/6.png?raw=true">
+3. Imaging photosensitive surface: Film or sensors, usually a plane that captures the received light.
+
+<figure>
+<p align="center">
+<img width="700" alt="" src="https://github.com/kamiab-yz/computervision-assets/blob/main/6.png?raw=true">
+<figcaption> <p align="center"> Basic elements of an imaging device </figcaption> </p>
 </p>
+</figure>
 
 ## Digital Camera
 A digital camera is an electronic device that captures and stores photographs and videos in a digital format. Unlike traditional film cameras, digital cameras use image sensors to convert light into digital data, which can be saved, displayed, and edited on various devices. There are different types of image sensors used in digital cameras like CCD (Charge-Coupled Device) and CMOS (Complementary Metal-Oxide-Semiconductor). The figure bellow shows a CCD camera imaging a 3D scene, discrete cells convert light energy into electrical charges, which are represented as small numbers when input to a computer.
 
-<p align="center" width="50%">
-    <img width="50%"  alt="" src="https://github.com/kamiab-yz/computervision-assets/blob/main/7.png?raw=true">
+<figure>
+<p align="center">
+<img width="600" alt="" src="https://github.com/kamiab-yz/computervision-assets/blob/main/7.png?raw=true">
+<figcaption> <p align="center"> A CCD camera imaging a vase </figcaption> </p>
 </p>
+</figure>
 
 ## Camera Pinhole Model
 The pinhole camera model, also known as the camera obscura, is a simple and fundamental concept in the field of optics and photography. The model serves as a theoretical basis for understanding how images are formed in a camera. The pinhole camera model describes the mathematical relationship between the coordinates of a point in three-dimensional space and its projection onto the image plane of an ideal pinhole camera, where the camera aperture is described as a point and no lenses are used to focus light. The figure bellow present this model:
 
-<p align="center" width="50%">
-    <img width="50%"  alt="" src="https://github.com/kamiab-yz/computervision-assets/blob/main/8.png?raw=true">
-</p>
 
-Simple equations describe projection of a scene point onto the image plane (“perspective projection”)
+<figure>
+<p align="center">
+<img width="514" alt="" src="https://github.com/kamiab-yz/computervision-assets/blob/main/8.png?raw=true">
+<figcaption> <p align="center">Camera Pinhole Model </figcaption> </p>
+</p>
+</figure>
+
+## Perspective Projection Equation
+In this section according to the pinhole camera model we want to derive a simple equations describe projection of a scene point onto the image plane. To simplify the process and prevent an inverted image, we begin by considering the image plane as if it were positioned in front of the pinhole, with a distance equivalent to the focal length. Also We define the origin of the camera’s coordinate system at the pinhole (note – this is a 3D XYZ coordinate frame). According to the image bellow we can compute the 2D position of a 3D point in the camera coordinate system in our image plane:
+
+## IMAGE 9
+By Similar Triangle for the 2D position of the point in the camera coordinate we will have:
+$$x= f.\frac{X}{Z}\qquad y = f.\frac{Y}{Z}$$
+
+Also here we can compute the camera field of view which is in fact a parameter related to the image plane size. The field of view (FOV) in a camera refers to the extent of the observable world that can be seen through the camera lens or sensor and it is typically measured in degrees.
+
+As it is showned in the picture we can compute the filed of view (FOV) of the camera simply as follows:
+## IMAGE 10
+$$\textrm{field of view} (\theta)  \rightarrow  \tan (\theta/2) = \frac{w/2}{f}  $$
+
+### Camera vs Image Plane Coordinate
+## IMAGE 11
+**Camera Coordinate System {C}:**
+* A 3D coordinate system (X,Y,Z) – units say, inmeters
+* Origin at the center of projection
+* Z axis points outward along optical axis
+* X points right, Y points down
+
+**Image Plane Coordinate System {π}:**
+* A 2D coordinate system (x,y) – units in mm
+* Origin at the intersection of the optical axis with the image plane
+* In real systems, this is where the CCD or CMOS plane is
+
+## Image Buffer vs Image Plane
+An image buffer, is infact a memory area or data structure used in computer graphics and imaging to temporarily store and manipulate image data during the rendering or post-processing process. Overall, the image buffer facilitates the conversion from the image plane (measured in millimeters) to pixel coordinates. To have a comparison on Image Plane and Image Buffer:
+
+### IMAGE 12-13
+
+**Image Plane {π}:**
+* The real image is formed on the CCD plane
+* (x,y) units in mm
+* Origin in center (principal point)
+
+**Image Buffer {I}:**
+* Digital (or pixel) image
+* (row, col) indices
+* We can also use (xim, yim)
+* Origin in upper left
+
+### Conversion Between Image Plane and Pixel Image Coordinates
+Suppose the pixel image has its central point (principal point) positioned at pixel coordinates (cx, cy), with pixel spacing (size of pixels) measuring (sx, sy) in millimeters.
+
+### IMAGE 14
+
+Then for the conversion between the two coordinates we will have:
+
+$$x = (x_{im} – c_{x}) s_{x} \qquad  y = (y_{im} – c_{y}) s_{y}$$
+
+$$ x_{im} = x/s_{x} + c_{x}  \qquad  y_{im} = y/s_{y} + c_{y} $$
+
+
 
 
