@@ -113,14 +113,8 @@ $$  y = (y_{im} – c_{y}) s_{y} \qquad  y_{im} = y/s_{y} + c_{y} $$
 
 Combining this equation with what we have learned from [Camera coordinate system conversion](https://github.com/yz-coder1375/MR-wiki/wiki/Introduction-to-Computer-Vision/_edit#perspective-projection-equation) we can write a direct transformation from camera coordinate system to the image buffer as bellow:
 
-\begin{equation}
-  D_{it} =
-    \begin{cases}
-      1 & \text{if bank $i$ issues ABs at time $t$}\\
-      2 & \text{if bank $i$ issues CBs at time $t$}\\
-      0 & \text{otherwise}
-    \end{cases}       
-\end{equation}
-
-
-
+$$\left\{ \begin{array}{cc}
+    x = (x_{im} – c_{x}) s_{x} \qquad y = (y_{im} – c_{y}) s_{y} \\
+   x_{im} = x/s_{x} + c_{x} \qquad  y_{im} = y/s_{y} + c_{y} \\
+    x= f.\frac{X}{Z}\qquad y = f.\frac{Y}{Z}
+\end{array}\right \rightarrow  x_{im} = (f / s_{x}) X/Z + c_{x} \qquad y_{im} = (f / s_{y}) Y/Z + c_{y}$$
