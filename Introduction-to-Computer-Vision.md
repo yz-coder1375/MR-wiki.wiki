@@ -143,3 +143,170 @@ $$  y = (y_{im} – c_{y}) s_{y} \qquad  y_{im} = y/s_{y} + c_{y} $$
 Combining this equation with what we have learned from [Camera coordinate system conversion](https://github.com/madibabaiasl/modern-robotics-I-course-private/wiki/Introduction-to-Computer-Vision/_edit#perspective-projection-equation) we can write a direct transformation from camera coordinate system to the image buffer as bellow:
 
 $$ x_{im} = (f / s_{x}) X/Z + c_{x} \qquad y_{im} = (f / s_{y}) Y/Z + c_{y}$$
+
+### Intrinsic Camera Matrix
+
+The intrinsic camera matrix, often referred to as the camera calibration matrix or simply the camera matrix, is a fundamental component in computer vision and computer graphics. It describes the intrinsic properties of a camera, which are necessary for the conversion of 3D world points into 2D image points. In this section we want to represent the direct transformation from camera coordinate system to the image buffer in the form of a matrix multiplication with the help of camera intrinsic matrix. We can project 3D points onto 2D with
+a matrix multiplication and treat the result as a 2D point in homogeneous coordinates. So we divide through by the last element as bellow:
+
+$$\begin{split}
+\begin{pmatrix}
+1 & 0 & 0 & 0 \\
+0 & 1 & 0 & 0 \\
+0 & 0 & 1 & 0 \\
+\end{pmatrix}
+\begin{pmatrix}
+X  \\
+Y  \\
+Z \\
+1  \\
+\end{pmatrix}
+=\begin{pmatrix}
+X  \\
+Y  \\
+Z \\
+\end{pmatrix} \rightarrow \tilde{x}
+=\begin{pmatrix}
+X  \\
+Y  \\
+Z \\
+\end{pmatrix}
+=\begin{pmatrix}
+X/Z  \\
+Y/Z  \\
+1 \\
+\end{pmatrix}
+\end{split}$$
+
+We also define camera intrinsic matrix as bellow:
+
+$$\begin{split} K =\begin{pmatrix}
+f/s_{x} & 0 & c_{x}  \\
+0 & f/s_{y} & c_y  \\
+0 & 0 & 1  \\
+\end{pmatrix} \xrightarrow[\text{in units of pixels}]{\text{express focal length}}
+K =\begin{pmatrix}
+f_x & 0 & c_{x}  \\
+0 & f_y & c_y  \\
+0 & 0 & 1  \\
+\end{pmatrix}
+\end{split}$$
+
+So to project 3D points represented in the **camera coordinate**, to the **2D image plane** in the form of matrix we will have:
+
+$$\begin{split}\begin{pmatrix}
+x_1 \\
+x_2 \\
+x_3 \\
+\end{pmatrix}
+= K\begin{pmatrix}
+1& 0& 0& 0\\
+0& 1& 0& 0\\
+0& 0& 1& 0\\
+\end{pmatrix}
+\prescript{C}{}{\begin{pmatrix} 
+X \\ 
+Y \\
+Z\\
+1\\
+\end{pmatrix}}, \qquad 
+\begin{pmatrix}
+x \\
+y \\
+1 \\
+\end{pmatrix}
+=\begin{pmatrix}
+x_1/x_3 \\
+x_2/x_3 \\
+1 \\
+\end{pmatrix}, \qquad
+K= \begin{pmatrix}
+f_x & 0 & c_{x}  \\
+0 & f_y & c_y  \\
+1 & 0 & 1  \\
+\end{pmatrix}
+\end{split}$$
+
+To see this:
+
+$$\begin{split} \begin{pmatrix}
+f_x & 0 & c_{x}  \\
+0 & f_y & c_y  \\
+0 & 0 & 1  \\
+\end{pmatrix}
+\begin{pmatrix}
+1& 0& 0& 0\\
+0& 1& 0& 0\\
+0& 0& 1& 0\\
+\end{pmatrix}
+\prescript{C}{}{\begin{pmatrix} 
+X \\ 
+Y \\
+Z\\
+1\\
+\end{pmatrix}}
+= \begin{pmatrix}
+f_x & 0 & c_{x}  \\
+0 & f_y & c_y  \\
+0 & 0 & 1  \\
+\end{pmatrix}
+\begin{pmatrix} 
+X \\ 
+Y \\
+Z\\
+\end{pmatrix}
+=\begin{pmatrix}
+f_xX+c_xZ\\
+f_yY+c_yZ\\
+Z\\
+\end{pmatrix}
+=\begin{pmatrix}
+f_xX/Z+c_x\\
+f_yY/Z+c_y\\
+1\\
+\end{pmatrix} 
+\end{split}$$
+
+
+## Complete Perspective Projection
+The most complete form of a projection would be the Projection of a 3D point in the **world coordinate system** to a point in the **pixel image $(x_{im},y_{im})$**. We can find the equations for this type of projection with the help of Extrinsic Camera Matrix.
+
+### Extrinsic Camera Matrix
+The extrinsic camera matrix, often denoted as [R|t], represents the camera's pose in the world coordinate system. It describes the camera's orientation (rotation) and position (translation) with respect to the 3D world. 
+
+For Complete Perspective Projection first if 3D points are in **world coordinates**, we first need to transform them to **camera coordinate** by use of [homogeneous transformation matrix](https://github.com/madibabaiasl/modern-robotics-I-course-private/wiki/%5BArchived%5D-Lesson-5:-Pose-in-Robotics-(Homogeneous-Transformation-Matrices)#uses-of-homogeneous-transformation-matrices):
+
+$$ ^C {P} = \prescript{C}{W}{H}. \prescript{W}{}{P}
+=\begin{pmatrix}
+\prescript{C}{W}{R}   &   \prescript{C}{}{t_{Worg}}\\
+0   &   1\\
+\end{pmatrix} \prescript{W}{}{P} $$
+
+We can write this as an extrinsic camera matrix, that does the rotation and translation, then a projection from 3D to 2D.
+
+$$
+M_{ext} = \left( \prescript{C}{W}{R} \quad \prescript{C}{}{t_{Worg}} \right) 
+=\begin{pmatrix}
+r_{11} & r_{12} & r_{13} & t_{X}\\
+r_{21} &r_{22} &r_{23} &  t_{Y}\\
+r_{31} &r_{32} &r_{33} &  t_{Z}\\
+\end{pmatrix}
+$$
+
+Finally, Projection of a 3D point $^WP$ in the world to a point in the pixel image $(x_{im},y_{im})$ would be as bellow:
+
+$$
+\begin{pmatrix}
+x_1\\
+x_2\\
+x_3\\
+\end{pmatrix} = K M_{ext}
+\prescript{W}{}{\begin{pmatrix} 
+X \\ 
+Y \\
+Z\\
+1\\
+\end{pmatrix}}, \qquad   x_{img}=x_1/x_3, \quad y_{img} = x_2/x_3
+$$
+
+where K is the Camera intrinsic matrix and $M_{ext}$ is a 3*4 extrinsic camera matrix.
