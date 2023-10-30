@@ -323,10 +323,121 @@ $$
 
 where $I^{'} $ is the corrected image, $I_{max}$ is the maximum intensity value of the original image, I is the original image, and $\gamma$ is the parameter. For different values of $\gamma$, the resulting image has different enhancement results, as shown in the figure [bellow](https://www.mdpi.com/1424-8220/21/3/845). When $\gamma < 1$, low-intensity pixels will be increased more than high-intensity pixels. When $\gamma > 1$, the opposite effect is generated. When $\gamma = 1$, the input and output intensities are equal.
 
-##IMAGE 15
 <figure>
 <p align="center">
-<img width="800" alt="" src="https://github.com/kamiab-yz/computervision-assets/blob/main/12-13.jpg?raw=true">
+<img width="800" alt="" src="https://github.com/kamiab-yz/computervision-assets/blob/main/15.png"
 <figcaption> <p align="center"> An example of gamma correction, the enhanced images with different parameters γ. (a) Original image. (b) $\gamma=0.1$ (c)  $\gamma= 0.3$ (d) $\gamma= 0.8$ (e) $\gamma=1.2$ (f) $\gamma=1.5$ (g) The curve along with different parameters $\gamma$. </figcaption> </p>
 </p>
 </figure>
+
+## Spatial (neighborhood) Filtering
+Spatial (neighborhood) filtering is a fundamental concept in image processing that involves manipulating the pixel values of an image based on their spatial locations. The goal of spatial filtering is to enhance or extract certain features or information from an image by applying a filter or kernel to the image's pixels and for doing that it consider the neighborhood pixels as well as the pixel itself.
+
+<figure>
+<p align="center">
+<img width="500" alt="" src="https://github.com/kamiab-yz/computervision-assets/blob/main/16.png"
+<figcaption> <p Spatial Filtering </figcaption> </p>
+</p>
+</figure>
+
+According to the image to filter the image using this method we should operate as bellow:
+
+
+1. Begin with a filter or mask or "kernel", denoted as "w," which has dimensions of "m x n."
+
+2. Apply this filter to the image "f" which has dimensions of "M x N."
+
+3. Calculate the sum of products by multiplying the filter coefficients with the corresponding pixels under the filter.
+
+4. Slide the filter over the image, applying it at each point in the image.
+
+5. This process is also known as "cross-correlation," where the filter is moved across the image, and the operations are performed at each position.
+
+We can show the cross-correlation formula as bellow:
+
+$$
+g(x,y) = \sum_{s=-m/2}^{s=m/2} \sum_{t=-n/2}^{t=n/2} w(s,t) f(x+s, y+t) = w(x, y)\otimes f(x, y)
+$$
+
+The mask or kernel can be selected in different sizes and structures. For example, in the figure below, a 'Box-filter (average filter)' is applied to an image, comprising the original and resulting images. What happens to the picture?
+
+<figure>
+<p align="center">
+<img width="800" alt="" src="https://github.com/kamiab-yz/computervision-assets/blob/main/17-18.png"
+<figcaption> <p align="center">  </figcaption> </p>
+</p>
+</figure>
+
+As you can see in the pictures, we actually smooth the picture by averaging the image and as a result, instead of a sharp edge in the original image we have a smooth edge in the filtered image. This type of filter will greatly assist us in the process of smoothing noisy images and effectively diminishing the presence of these unwanted distortions. Also, you can see the picture bellow before and after applying a 11 by 11 box filter.
+
+<figure>
+<p align="center">
+<img width="500" alt="" src="https://github.com/kamiab-yz/computervision-assets/blob/main/19.png"
+<figcaption> <p align="center">  </figcaption> </p>
+</p>
+</figure>
+
+You can try to make a filter with different sizes and apply it to an image using opencv in python using the code bellow. What is the effect of the kernel size is on the picture?
+
+> NOTE: If you don't have the OpenCV module already installed, you can easily install it using `pip install opencv-python` or from the Ubuntu repositories using `sudo apt install python3-opencv`.
+
+```
+import cv2
+import numpy as np
+
+# Load an image
+image = cv2.imread('your_image.jpg')
+
+# Define the size of the box filter (e.g., 3x3)
+box_filter_size = (3, 3)
+
+# Create a box filter kernel
+box_filter_kernel = np.ones(box_filter_size, np.float32) / (box_filter_size[0] * box_filter_size[1])
+
+# Apply the filter using cv2.filter2D
+filtered_image = cv2.filter2D(image, -1, box_filter_kernel)
+
+# Display the original and filtered images
+cv2.imshow('Original Image', image)
+cv2.imshow('Filtered Image', filtered_image)
+cv2.waitKey(0)
+cv2.destroyAllWindows()
+
+```
+### Gaussian Filter
+A Gaussian filter, also known as a Gaussian blur or Gaussian smoothing filter, is a type of filter used in image processing to perform smoothing or blurring operations on an image. Gaussian filter usually preferable to box filter because it is more versatile and suitable for tasks where you want to reduce noise while preserving image details and edges. It provides a more natural and visually pleasing blur compared to a box filter. You can observe the filter and its impact on image smoothing in the images below using the built in function in opencv using the provided code:
+
+<figure>
+<p align="center">
+<img width="800" alt="" src="https://github.com/kamiab-yz/computervision-assets/blob/main/20.png"
+<figcaption> <p align="center"> Gaussian Filter </figcaption> </p>
+</p>
+</figure>
+
+```
+import cv2
+
+# Load an image
+image = cv2.imread('your_image.jpg')
+
+# Define the kernel size (must be an odd number)
+kernel_size = (5, 5)
+
+# Apply Gaussian blur to the image
+blurred_image = cv2.GaussianBlur(image, kernel_size, 0)
+
+# Display the original and blurred images
+cv2.imshow('Original Image', image)
+cv2.imshow('Blurred Image', blurred_image)
+cv2.waitKey(0)
+cv2.destroyAllWindows()
+
+```
+
+<figure>
+<p align="center">
+<img width="800" alt="" src="https://github.com/kamiab-yz/computervision-assets/blob/main/22-23.png"
+<figcaption> <p align="center">  </figcaption> </p>
+</p>
+</figure>
+
