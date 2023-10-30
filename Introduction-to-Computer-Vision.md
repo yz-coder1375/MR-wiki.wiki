@@ -310,3 +310,9 @@ Z\\
 $$
 
 where K is the Camera intrinsic matrix and $M_{ext}$ is a 3*4 extrinsic camera matrix.
+
+## Image Filtering
+Image filtering is a technique used in digital image processing to enhance or modify an image. It involves applying a certain mathematical operation to an image to highlight or suppress particular features or characteristics within the image. Filters can be applied for various purposes, including Noise Reduction, Sharpening, Blurring or Smoothing, Edge Detection, color enhancement, and etc.  we aim to provide a quick overview of different approaches and principles linked to the techniques used in image filtering.
+
+### Gray Level Transformation
+Gray level transformation involves changing the intensity levels of pixels in an image without changing its basic structure. It's a technique used to manipulate the contrast or brightness of an image. This process primarily involves changing the intensity values of pixels in a grayscale image with resopct to a predefined function or formula. It's often used to enhance image quality by adjusting the brightness or contrast levels. The function should define wisely to change the contrast and brightness in different range of the input pixels.
