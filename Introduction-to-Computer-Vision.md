@@ -9,8 +9,8 @@ computer vision is being used today in a wide variety of real-world applications
 * Automotive safety
 
 <p align="center" width="50%">
-    <img width="40%" alt="" src="https://github.com/kamiab-yz/computervision-assets/blob/main/1.png?raw=true"> 
-    <img width="40%" alt="" src="https://github.com/kamiab-yz/computervision-assets/blob/main/3.png?raw=true">
+    <img width="40%" alt="" src="https://github.com/madibabaiasl/modern-robotics-I-course-private/assets/83370141/6a750d5c-7a44-45b4-adaf-82275fab070e"> 
+    <img width="40%" alt="" src="https://github.com/madibabaiasl/modern-robotics-I-course-private/assets/83370141/bf476a17-799e-42c3-98f1-9f84e8beff5b">
 </p>
 
 ## Sensors and Image Formation
@@ -19,7 +19,7 @@ A digital image is a visual representation of an object, scene, or subject that 
 
 <figure>
 <p align="center">
-<img width="700" alt="" src="https://github.com/kamiab-yz/computervision-assets/blob/main/4-5.jpg?raw=true](https://github.com/kamiab-yz/computervision-assets/blob/main/4-5.jpg?raw=true">
+<img width="700" alt="" src="https://github.com/madibabaiasl/modern-robotics-I-course-private/assets/83370141/cd14aaeb-bb2b-4582-a881-6448d702745b](https://github.com/madibabaiasl/modern-robotics-I-course-private/assets/83370141/cd14aaeb-bb2b-4582-a881-6448d702745b">
 <figcaption> <p align="center"> Array of numbers for representing the image </figcaption> </p>
 </p>
 </figure>
@@ -32,7 +32,7 @@ In any imaging system, three main elements are needed for the job to be done cor
 
 <figure>
 <p align="center">
-<img width="800" alt="" src="https://github.com/kamiab-yz/computervision-assets/blob/main/6.png?raw=true">
+<img width="800" alt="" src="https://github.com/madibabaiasl/modern-robotics-I-course-private/assets/83370141/23511d70-fe1a-46c0-9d22-487ac4812ba6">
 <figcaption> <p align="center"> Basic elements of an imaging device </figcaption> </p>
 </p>
 </figure>
@@ -42,7 +42,7 @@ A digital camera is an electronic device that captures and stores photographs an
 
 <figure>
 <p align="center">
-<img width="600" alt="" src="https://github.com/kamiab-yz/computervision-assets/blob/main/7.png?raw=true">
+<img width="600" alt="" src="https://github.com/madibabaiasl/modern-robotics-I-course-private/assets/83370141/0138aedf-792a-4a5d-ae93-5ee8f3ffa335">
 <figcaption> <p align="center"> A CCD camera imaging a vase </figcaption> </p>
 </p>
 </figure>
@@ -51,9 +51,10 @@ A digital camera is an electronic device that captures and stores photographs an
 The pinhole camera model, also known as the camera obscura, is a simple and fundamental concept in the field of optics and photography. The model serves as a theoretical basis for understanding how images are formed in a camera. The pinhole camera model describes the mathematical relationship between the coordinates of a point in three-dimensional space and its projection onto the image plane of an ideal pinhole camera, where the camera aperture is described as a point and no lenses are used to focus light. The figure bellow present this model:
 
 
+
 <figure>
 <p align="center">
-<img width="514" alt="" src="https://github.com/kamiab-yz/computervision-assets/blob/main/8.png?raw=true">
+<img width="514" alt="" src="https://github.com/madibabaiasl/modern-robotics-I-course-private/assets/83370141/cece3b24-f94e-470e-a21e-86c14a72ab55">
 <figcaption> <p align="center">Camera Pinhole Model </figcaption> </p>
 </p>
 </figure>
@@ -63,7 +64,7 @@ In this section according to the pinhole camera model we want to derive a simple
 
 <figure>
 <p align="center">
-<img width="900" alt="" src="https://github.com/kamiab-yz/computervision-assets/blob/main/9.png?raw=true">
+<img width="900" alt="" src="https://github.com/madibabaiasl/modern-robotics-I-course-private/assets/83370141/c1239a19-ed3a-44da-8325-ed550f300dd7">
 <figcaption> <p align="center"> Perspective Projection</figcaption> </p>
 </p>
 </figure>
@@ -77,7 +78,7 @@ As shown in the picture, we can calculate the field of view (FOV) of the camera 
 
 <figure>
 <p align="center">
-<img width="800" alt="" src="https://github.com/kamiab-yz/computervision-assets/blob/main/10.png?raw=true">
+<img width="800" alt="" src="https://github.com/madibabaiasl/modern-robotics-I-course-private/assets/83370141/aedc090d-b192-49cc-818d-3157873e2eb0">
 <figcaption> <p align="center"> Camera Field of View </figcaption> </p>
 </p>
 </figure>
@@ -86,7 +87,7 @@ $$\textrm{field of view} (\theta)  \rightarrow  \tan (\theta/2) = \frac{w/2}{f} 
 
 ### Camera vs Image Plane Coordinate
 
-<img align="right" width="500" src="https://github.com/kamiab-yz/computervision-assets/blob/main/11.png?raw=true">
+<img align="right" width="500" src="https://github.com/madibabaiasl/modern-robotics-I-course-private/assets/83370141/e04691ca-ba57-47ff-9eee-f31023e8f2b7">
 
 **Camera Coordinate System {C}:**
 * A 3D coordinate system (X,Y,Z) – units say, in meters
@@ -108,7 +109,7 @@ An image buffer, is infact a memory area or data structure used in computer grap
 
 <figure>
 <p align="center">
-<img width="800" alt="" src="https://github.com/kamiab-yz/computervision-assets/blob/main/12-13.jpg?raw=true">
+<img width="800" alt="" src="https://github.com/madibabaiasl/modern-robotics-I-course-private/assets/83370141/25be4040-8a6f-4eec-beaa-33d2e48da044">
 <figcaption> <p align="center"> Image plane and Image Buffer </figcaption> </p>
 </p>
 </figure>
@@ -130,7 +131,7 @@ Suppose the pixel image has its central point (principal point) positioned at pi
 
 <figure>
 <p align="center">
-<img width="400" alt="" src="https://github.com/kamiab-yz/computervision-assets/blob/main/14.png?raw=true">
+<img width="400" alt="" src="https://github.com/madibabaiasl/modern-robotics-I-course-private/assets/83370141/507a8068-d9a6-4643-a65a-c988950cda40">
 </p>
 </figure>
 
@@ -325,7 +326,7 @@ where $I^{'} $ is the corrected image, $I_{max}$ is the maximum intensity value 
 
 <figure>
 <p align="center">
-<img width="800" alt="" src="https://github.com/kamiab-yz/computervision-assets/blob/main/15.png"
+<img width="800" alt="" src="https://github.com/madibabaiasl/modern-robotics-I-course-private/assets/83370141/de565e28-05f8-40b5-a759-e1c92b52d71e"
 <figcaption> <p align="center"> An example of gamma correction, the enhanced images with different parameters γ. (a) Original image. (b) $\gamma=0.1$ (c)  $\gamma= 0.3$ (d) $\gamma= 0.8$ (e) $\gamma=1.2$ (f) $\gamma=1.5$ (g) The curve along with different parameters $\gamma$. </figcaption> </p>
 </p>
 </figure>
@@ -335,7 +336,7 @@ Spatial (neighborhood) filtering is a fundamental concept in image processing th
 
 <figure>
 <p align="center">
-<img width="500" alt="" src="https://github.com/kamiab-yz/computervision-assets/blob/main/16.png"
+<img width="500" alt="" src="https://github.com/madibabaiasl/modern-robotics-I-course-private/assets/83370141/27d4eef9-1a55-4cb1-a390-ac3aa914637c"
 <figcaption> <p Spatial Filtering </figcaption> </p>
 </p>
 </figure>
@@ -363,7 +364,7 @@ The mask or kernel can be selected in different sizes and structures. For exampl
 
 <figure>
 <p align="center">
-<img width="800" alt="" src="https://github.com/kamiab-yz/computervision-assets/blob/main/17-18.png"
+<img width="800" alt="" src="https://github.com/madibabaiasl/modern-robotics-I-course-private/assets/83370141/7b3d3fde-d860-40a3-9187-707aa804dd52"
 <figcaption> <p align="center">  </figcaption> </p>
 </p>
 </figure>
@@ -372,7 +373,7 @@ As you can see in the pictures, we actually smooth the picture by averaging the 
 
 <figure>
 <p align="center">
-<img width="500" alt="" src="https://github.com/kamiab-yz/computervision-assets/blob/main/19.png"
+<img width="500" alt="" src="https://github.com/madibabaiasl/modern-robotics-I-course-private/assets/83370141/5a5c76f6-f396-412c-8c7f-ce1bad02f100"
 <figcaption> <p align="center">  </figcaption> </p>
 </p>
 </figure>
@@ -409,7 +410,7 @@ A Gaussian filter, also known as a Gaussian blur or Gaussian smoothing filter, i
 
 <figure>
 <p align="center">
-<img width="800" alt="" src="https://github.com/kamiab-yz/computervision-assets/blob/main/20.png"
+<img width="800" alt="" src="https://github.com/madibabaiasl/modern-robotics-I-course-private/assets/83370141/8607116a-4b50-417e-892c-727f962dda86"
 <figcaption> <p align="center"> Gaussian Filter </figcaption> </p>
 </p>
 </figure>
@@ -436,7 +437,7 @@ cv2.destroyAllWindows()
 
 <figure>
 <p align="center">
-<img width="800" alt="" src="https://github.com/kamiab-yz/computervision-assets/blob/main/22-23.png"
+<img width="800" alt="" src="https://github.com/madibabaiasl/modern-robotics-I-course-private/assets/83370141/1f15b7d2-14f5-413f-9e15-1a7517283062"
 <figcaption> <p align="center">  </figcaption> </p>
 </p>
 </figure>
@@ -449,9 +450,10 @@ To delineate, for example if you have a 1D image (for example a row of an image)
 
 * First derivative (can also do central difference):
 
+
 <figure>
 <p align="center">
-<img width="200" alt="" src="https://github.com/kamiab-yz/computervision-assets/blob/main/24.png"
+<img width="200" alt="" src="https://github.com/madibabaiasl/modern-robotics-I-course-private/assets/83370141/c8aa2694-c3cd-4ede-9d96-c514a8942c50"
 <figcaption> <p align="center">  </figcaption> </p>
 </p>
 </figure>
@@ -464,7 +466,7 @@ $$
 
 <figure>
 <p align="center">
-<img width="200" alt="" src="https://github.com/kamiab-yz/computervision-assets/blob/main/25.png"
+<img width="200" alt="" src="https://github.com/madibabaiasl/modern-robotics-I-course-private/assets/83370141/79e4f1ed-e5a6-4bf6-894e-e35ff9670ed3"
 <figcaption> <p align="center">  </figcaption> </p>
 </p>
 </figure>
@@ -477,7 +479,7 @@ Also, in the figure below, it shows how we can detect the edge in a smoothed ste
 
 <figure>
 <p align="center">
-<img width="500" alt="" src="https://github.com/kamiab-yz/computervision-assets/blob/main/26.png"
+<img width="500" alt="" src="https://github.com/madibabaiasl/modern-robotics-I-course-private/assets/83370141/14282c3b-6222-4478-81ce-b7e705ca7038"
 <figcaption> <p align="center">  </figcaption> </p>
 </p>
 </figure>
@@ -488,7 +490,7 @@ There are many different kernels for edge detection in a 2D image, but the most 
 
 <figure>
 <p align="center">
-<img width="650" alt="" src="https://github.com/kamiab-yz/computervision-assets/blob/main/27.png"
+<img width="650" alt="" src="https://github.com/madibabaiasl/modern-robotics-I-course-private/assets/83370141/1a654c97-fc8b-4569-adaf-6d18eda884ae"
 <figcaption> <p align="center">  </figcaption> </p>
 </p>
 </figure>
@@ -536,7 +538,7 @@ Here is the original image and the result of the image after applying the filter
 
 <figure>
 <p align="center">
-<img width="500" alt="" src="https://github.com/kamiab-yz/computervision-assets/blob/main/30.png"
+<img width="500" alt="" src="https://github.com/madibabaiasl/modern-robotics-I-course-private/assets/83370141/71a6dbe8-45b4-4ee6-8aed-4bdc111526d6"
 <figcaption> <p align="center">  </figcaption> </p>
 </p>
 </figure>
