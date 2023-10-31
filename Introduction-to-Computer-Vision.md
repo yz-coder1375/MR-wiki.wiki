@@ -441,3 +441,105 @@ cv2.destroyAllWindows()
 </p>
 </figure>
 
+## Sharpening Spetial Filters
+
+In the context of image processing, when you apply a smoothing filter (like a Gaussian filter) to an image, you're essentially "integrating" or averaging the pixel values in a local neighborhood around each pixel. The size and shape of this neighborhood are determined by the kernel you're using for convolution. In contrast, derivation in the context of images refers to the process of finding the rate of change or gradient of pixel values in an image. This is analogous to differentiation in calculus, where you find the rate of change of a function. In image processing, this concept is used to sharpening image, detect edges, sharp changes in intensity, and other features.
+
+To delineate, for example if you have a 1D image (for example a row of an image) the first and second derivatives are defined like bellow and are calculated by applying the corresponding kernels displayed on the image.
+
+* First derivative (can also do central difference):
+
+<figure>
+<p align="center">
+<img width="200" alt="" src="https://github.com/kamiab-yz/computervision-assets/blob/main/24.png"
+<figcaption> <p align="center">  </figcaption> </p>
+</p>
+</figure>
+
+$$
+\frac{\partial f}{\partial x} \approx f(x+1) - f(x)
+$$
+
+* Second derivative:
+
+<figure>
+<p align="center">
+<img width="200" alt="" src="https://github.com/kamiab-yz/computervision-assets/blob/main/25.png"
+<figcaption> <p align="center">  </figcaption> </p>
+</p>
+</figure>
+
+$$
+\frac{\partial^2 f}{\partial x^2} \approx f(x+1) - 2f(x)  +f(x-1)
+$$
+
+Also, in the figure below, it shows how we can detect the edge in a smoothed step edge of a signal using the first and second derivatives
+
+<figure>
+<p align="center">
+<img width="500" alt="" src="https://github.com/kamiab-yz/computervision-assets/blob/main/26.png"
+<figcaption> <p align="center">  </figcaption> </p>
+</p>
+</figure>
+
+### Edge Operators for 2D Images
+
+There are many different kernels for edge detection in a 2D image, but the most commonly used edge operators are the Sobel and Laplacian operators, as shown in the image below. The Sobel kernel applies the derivative in X and Y direction and Laplacian filter detects areas of rapid intensity change, such as edges. 
+
+<figure>
+<p align="center">
+<img width="650" alt="" src="https://github.com/kamiab-yz/computervision-assets/blob/main/27.png"
+<figcaption> <p align="center">  </figcaption> </p>
+</p>
+</figure>
+
+You can apply the Sobel filter on different images using the code bellow:
+
+```
+
+
+import cv2
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Read the image
+image = cv2.imread('/home/kamiab/Pictures/Screenshots/29.png',  cv2.IMREAD_GRAYSCALE)
+
+# Check if the image was loaded
+if image is None:
+    print("Error: Could not open or find the image.")
+    exit()
+
+# Apply Sobel filter in x-direction
+sobel_x = cv2.Sobel(image, cv2.CV_8U, 1, 0, ksize=3)
+
+# Apply Sobel filter in y-direction
+sobel_y = cv2.Sobel(image, cv2.CV_8U, 0, 1, ksize=3)
+
+# Display the results
+plt.figure(figsize=(10, 10))
+
+plt.subplot(1, 3, 1), plt.imshow(image, cmap='gray')
+plt.title('Original Image'), plt.xticks([]), plt.yticks([])
+
+plt.subplot(1, 3, 2), plt.imshow(sobel_x, cmap='gray')
+plt.title('Sobel X'), plt.xticks([]), plt.yticks([])
+
+plt.subplot(1, 3, 3), plt.imshow(sobel_y, cmap='gray')
+plt.title('Sobel Y'), plt.xticks([]), plt.yticks([])
+
+
+plt.tight_layout()
+plt.show()
+```
+Here is the original image and the result of the image after applying the filter in different directions:
+
+<figure>
+<p align="center">
+<img width="500" alt="" src="https://github.com/kamiab-yz/computervision-assets/blob/main/30.png"
+<figcaption> <p align="center">  </figcaption> </p>
+</p>
+</figure>
+
+
+
